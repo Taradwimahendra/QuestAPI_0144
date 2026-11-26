@@ -36,3 +36,16 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
             }
         }
     }
+
+    fun deleteSiswa(id: Int) {
+        viewModelScope.launch {
+            try {
+                repositoryDataSiswa.deleteSiswa(id)
+                loadSiswa()
+            } catch (e: Exception) {
+                e.printStackTrace()
+                println("Error deleteSiswa: ${e.message}")
+            }
+        }
+    }
+}
