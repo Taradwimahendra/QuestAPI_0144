@@ -75,3 +75,24 @@ fun BodyDetailSiswa(
         is DetailUiState.Error -> Text("Error loading data", modifier = modifier)
     }
 }
+
+@Composable
+fun DetailCard(
+    siswa: DataSiswa,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(text = "ID: ${siswa.id}", style = MaterialTheme.typography.titleMedium)
+            Text(text = "Nama: ${siswa.nama}", style = MaterialTheme.typography.titleLarge)
+            Text(text = "Alamat: ${siswa.alamat}", style = MaterialTheme.typography.titleMedium)
+            Text(text = "Telepon: ${siswa.telpon}", style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
