@@ -63,3 +63,15 @@ fun HalamanDetail(
         )
     }
 }
+
+@Composable
+fun BodyDetailSiswa(
+    detailUiState: DetailUiState,
+    modifier: Modifier = Modifier
+) {
+    when (detailUiState) {
+        is DetailUiState.Loading -> Text("Loading...", modifier = modifier)
+        is DetailUiState.Success -> DetailCard(siswa = detailUiState.siswa, modifier = modifier.padding(16.dp))
+        is DetailUiState.Error -> Text("Error loading data", modifier = modifier)
+    }
+}
