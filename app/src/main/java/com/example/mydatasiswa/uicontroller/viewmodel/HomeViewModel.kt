@@ -14,3 +14,25 @@ sealed interface StatusUiSiswa {
     data class Error(val message: String = "Gagal Loading") : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
+
+class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
+    var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
+        private set
+
+    init {
+        loadSiswa()
+    }
+
+    fun loadSiswa() {
+        viewModelScope.launch {
+            listSiswa = StatusUiSiswa.Loading
+            listSiswa = try {
+                StatusUiSiswa.Success(repositoryDataSiswa.getSiswa())
+            } catch (e: Exception) {
+                e.printStackTrace()
+                val errMsg = e.localizedMessage ?: e.message ?: "Gagal Loading"
+                println("Error loading siswa: $errMsg")
+                StatusUiSiswa.Error(errMsg)
+            }
+        }
+    }
