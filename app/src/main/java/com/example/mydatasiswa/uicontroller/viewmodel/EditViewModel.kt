@@ -15,15 +15,24 @@ import com.example.mydatasiswa.uicontroller.viewmodel.toUiStateSiswa
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
-class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
+class EditViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
     private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+
     init {
         viewModelScope.launch {
-            uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
-                .toUiStateSiswa(true)
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUiStateSiswa(isEntryValid = true)
+            } catch (e: Exception) {
+                // Handle exception
+            }
         }
     }
 
@@ -40,7 +49,10 @@ class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDa
 
     suspend fun editSatuSiswa() {
         if (validasiInput(uiStateSiswa.detailSiswa)) {
-            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+                idSiswa,
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            )
 
             if (call.isSuccessful) {
                 println("Update Sukses : ${call.message()}")
