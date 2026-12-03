@@ -28,7 +28,7 @@ class JaringanRepositoryDataSiswa(
 
     override suspend fun deleteSiswa(id: Int): Response<Void> =
         serviceApiSiswa.deleteSiswa(id)
-    
+
     override suspend fun getSiswaById(id: Int): DataSiswa =
         serviceApiSiswa.getSiswaById(id)
 }
