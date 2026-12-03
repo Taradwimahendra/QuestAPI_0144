@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.example.mydatasiswa.ui.theme.MyDataSiswaTheme
-import com.example.mydatasiswa.uicontroller.route.DataSiswaApp
+import com.example.mydatasiswa.uicontroller.DataSiswaApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,7 +18,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             MyDataSiswaTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    DataSiswaApp(modifier = Modifier.padding(innerPadding))
+                    DataSiswaApp(
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
         }
