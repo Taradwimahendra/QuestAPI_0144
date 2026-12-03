@@ -10,7 +10,7 @@ interface RepositoryDataSiswa {
 
     suspend fun updateSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
 
-    
+    suspend fun deleteSiswa(id: Int): Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
