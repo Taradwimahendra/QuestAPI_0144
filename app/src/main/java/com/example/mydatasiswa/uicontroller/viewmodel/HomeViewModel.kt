@@ -8,10 +8,12 @@ import androidx.lifecycle.viewModelScope
 import com.example.mydatasiswa.modeldata.DataSiswa
 import com.example.mydatasiswa.repositori.RepositoryDataSiswa
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
 sealed interface StatusUiSiswa {
-    data class Success(val siswa: List<DataSiswa>) : StatusUiSiswa
-    data class Error(val message: String = "Gagal Loading") : StatusUiSiswa
+    data class Success(val siswa: List<DataSiswa> = listOf()) : StatusUiSiswa
+    object Error : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
 
@@ -27,24 +29,13 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
             listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getSiswa())
+                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
+            } catch (e: IOException) {
+                StatusUiSiswa.Error
+            } catch (e: HttpException) {
+                StatusUiSiswa.Error
             } catch (e: Exception) {
-                e.printStackTrace()
-                val errMsg = e.localizedMessage ?: e.message ?: "Gagal Loading"
-                println("Error loading siswa: $errMsg")
-                StatusUiSiswa.Error(errMsg)
-            }
-        }
-    }
-
-    fun deleteSiswa(id: Int) {
-        viewModelScope.launch {
-            try {
-                repositoryDataSiswa.deleteSiswa(id)
-                loadSiswa()
-            } catch (e: Exception) {
-                e.printStackTrace()
-                println("Error deleteSiswa: ${e.message}")
+                StatusUiSiswa.Error
             }
         }
     }
