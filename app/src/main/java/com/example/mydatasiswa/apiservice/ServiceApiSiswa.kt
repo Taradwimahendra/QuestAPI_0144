@@ -18,4 +18,7 @@ interface ServiceApiSiswa {
     @GET("bacateman.php")
     suspend fun getSiswaById(@Query("id") id: Int): DataSiswa
 
-}
+    @PUT("editTM.php")
+    suspend fun updateSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa): Response<Void>
+
+
