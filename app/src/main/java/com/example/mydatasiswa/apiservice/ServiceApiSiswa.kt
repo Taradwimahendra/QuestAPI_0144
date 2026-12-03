@@ -21,4 +21,6 @@ interface ServiceApiSiswa {
     @PUT("editTM.php")
     suspend fun updateSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa): Response<Void>
 
-
+    @DELETE("deleteTM.php")
+    suspend fun deleteSiswa(@Query("id") id: Int): Response<Void>
+}
