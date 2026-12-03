@@ -14,9 +14,7 @@ import com.example.mydatasiswa.repositori.RepositoryDataSiswa
 import com.example.mydatasiswa.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import kotlinx.serialization.InternalSerializationApi
-import retrofit2.HttpException
 import retrofit2.Response
-import java.io.IOException
 
 sealed interface StatusUIDetail {
     data class Success(val satuSiswa: DataSiswa) : StatusUIDetail
@@ -24,8 +22,10 @@ sealed interface StatusUIDetail {
     object Loading : StatusUIDetail
 }
 
-class DetailViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
-
+class DetailViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
     private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
 
     var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
@@ -34,15 +34,12 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
     init {
         getSatuSiswa()
     }
-
     fun getSatuSiswa() {
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
                 StatusUIDetail.Success(satuSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
-            } catch (e: IOException) {
-                StatusUIDetail.Error
-            } catch (e: HttpException) {
+            } catch (e: Exception) {
                 StatusUIDetail.Error
             }
         }
@@ -51,6 +48,7 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
     @SuppressLint("SuspiciousIndentation")
     suspend fun hapusSatuSiswa() {
         val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
         if (resp.isSuccessful) {
             println("Sukses Hapus Data : ${resp.message()}")
         } else {
